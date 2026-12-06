@@ -1,12 +1,14 @@
+const BASE_URL = import.meta.env.BASE_URL;
+
 export const companyBrands = {
   "United Lube Oil Ltd.": {
     name: "PETRONAS",
-    logo: "../../public/PETRONAS_Logo.png",
+    logo: `${BASE_URL}logos/PETRONAS_Logo.webp`,
     website: "https://www.petronas.com/",
   },
   "MJL Bangladesh Ltd.": {
     name: "ExxonMobil",
-    logo: "../../public/ExonMobil_Logo.jpg",
+    logo: `${BASE_URL}logos/ExonMobil_Logo.webp`,
     website: "https://corporate.exxonmobil.com/",
   },
 } as const;
