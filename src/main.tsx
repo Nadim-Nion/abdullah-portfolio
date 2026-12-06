@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { credentials, education, experience, profile, skills } from "./data";
 // @ts-ignore The bundler resolves this stylesheet side-effect import.
 import "./style.css";
+import { BrandLogoCard, companyBrands } from "./components/BrandLogoCard";
 const nav = [
   "Home",
   "Education",
@@ -172,7 +173,7 @@ function App() {
             ))}
           </div>
         </section>
-        <section id="experience" className="section bg-white">
+        {/* <section id="experience" className="section bg-white">
           <div className="shell">
             <Heading
               n="02"
@@ -218,6 +219,73 @@ function App() {
                   )}
                 </article>
               ))}
+            </div>
+          </div>
+        </section> */}
+        <section id="experience" className="section bg-white">
+          <div className="shell">
+            <Heading
+              n="02"
+              title="Professional experience"
+              desc="A career spanning chemical production, analytical laboratories and quality leadership."
+            />
+
+            <div className="border-l-2 border-teal/30 pl-6 sm:pl-9">
+              {experience.map((e, i) => {
+                const brand =
+                  companyBrands[e.company as keyof typeof companyBrands];
+
+                return (
+                  <article
+                    key={`${e.company}-${e.role}-${i}`}
+                    className="relative mb-6 rounded-xl border border-slate-200 p-5 sm:p-7"
+                  >
+                    <span className="absolute -left-[32px] top-8 h-3.5 w-3.5 rounded-full bg-teal ring-4 ring-white sm:-left-[44px]" />
+
+                    <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+                      <div className="flex-1">
+                        <p className="eyebrow">{e.company}</p>
+                        <h3 className="mt-2 text-2xl font-bold text-navy">
+                          {e.role}
+                        </h3>
+                        <p className="mt-1 text-sm text-muted">
+                          {e.partner} · {e.place}
+                        </p>
+
+                        <span className="mt-4 inline-flex rounded-full bg-paper px-3 py-2 text-xs font-semibold text-navy">
+                          {e.date}
+                        </span>
+                      </div>
+
+                      {brand && (
+                        <BrandLogoCard
+                          name={brand.name}
+                          logo={brand.logo}
+                          website={brand.website}
+                        />
+                      )}
+                    </div>
+
+                    <ul className="mt-5 space-y-2 text-sm leading-7 text-muted">
+                      {e.points.map((p) => (
+                        <li key={p} className="flex gap-3">
+                          <span className="text-teal" aria-hidden="true">
+                            ✓
+                          </span>
+                          <span>{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {i === 0 && (
+                      <p className="mt-4 text-xs text-muted">
+                        Employment certificate records the formal role as
+                        Manager, Technical Services Department.
+                      </p>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
