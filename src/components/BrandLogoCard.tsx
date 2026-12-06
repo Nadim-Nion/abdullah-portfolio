@@ -11,13 +11,13 @@ export const companyBrands = {
   },
 } as const;
 
-type BrandLogoCardProps = {
+type TBrandLogoCardProps = {
   name: string;
   logo: string;
   website?: string;
 };
 
-export const BrandLogoCard = ({ name, logo, website }: BrandLogoCardProps) => {
+export const BrandLogoCard = ({ name, logo, website }: TBrandLogoCardProps) => {
   const content = (
     <div className="flex h-[150px] w-[170px] flex-col items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <div className="flex h-[78px] w-full items-center justify-center rounded-xl bg-white px-3">

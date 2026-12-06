@@ -1,9 +1,17 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { credentials, education, experience, profile, skills } from "./data";
+import { education, experience, profile, skills } from "./data";
+// @ts-ignore The bundler resolves this stylesheet side-effect import.
+import { BrandLogoCard, companyBrands } from "./components/BrandLogoCard";
+// @ts-ignore The bundler resolves this stylesheet side-effect import.
+import {
+  CertificateCard,
+  credentials,
+  TCredentialCategory,
+} from "./components/CertificateCard";
 // @ts-ignore The bundler resolves this stylesheet side-effect import.
 import "./style.css";
-import { BrandLogoCard, companyBrands } from "./components/BrandLogoCard";
+
 const nav = [
   "Home",
   "Education",
@@ -13,6 +21,7 @@ const nav = [
   "Achievements",
   "Contact",
 ];
+
 function Heading({
   n,
   title,
@@ -32,9 +41,14 @@ function Heading({
     </div>
   );
 }
+
 function App() {
   const [menu, setMenu] = useState(false);
-  const [filter, setFilter] = useState("All");
+  // const [filter, setFilter] = useState("All");
+  type TCredentialFilter = "All" | TCredentialCategory;
+
+  const [filter, setFilter] = useState<TCredentialFilter>("All");
+
   return (
     <>
       <a className="skip" href="#home">
@@ -173,55 +187,6 @@ function App() {
             ))}
           </div>
         </section>
-        {/* <section id="experience" className="section bg-white">
-          <div className="shell">
-            <Heading
-              n="02"
-              title="Professional experience"
-              desc="A career spanning chemical production, analytical laboratories and quality leadership."
-            />
-            <div className="border-l-2 border-teal/30 pl-6 sm:pl-9">
-              {experience.map((e, i) => (
-                <article
-                  key={e.role}
-                  className="relative mb-6 rounded-xl border border-slate-200 p-5 sm:p-7"
-                >
-                  <span className="absolute -left-[32px] top-8 h-3.5 w-3.5 rounded-full bg-teal ring-4 ring-white sm:-left-[44px]" />
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <p className="eyebrow">{e.company}</p>
-                      <h3 className="mt-2 text-2xl font-bold text-navy">
-                        {e.role}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted">
-                        {e.partner} · {e.place}
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-paper px-3 py-2 text-xs font-semibold text-navy">
-                      {e.date}
-                    </span>
-                  </div>
-                  <ul className="mt-5 space-y-2 text-sm leading-7 text-muted">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-3">
-                        <span className="text-teal" aria-hidden="true">
-                          ✓
-                        </span>
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {i === 0 && (
-                    <p className="mt-4 text-xs text-muted">
-                      Employment certificate records the formal role as Manager,
-                      Technical Services Department.
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
-          </div>
-        </section> */}
         <section id="experience" className="section bg-white">
           <div className="shell">
             <Heading
@@ -289,6 +254,8 @@ function App() {
             </div>
           </div>
         </section>
+
+        {/* Technical Skills */}
         <section id="skills" className="section shell">
           <Heading
             n="03"
@@ -314,52 +281,109 @@ function App() {
             ))}
           </div>
         </section>
+
+        {/* Certifications & Training */}
         <section id="certifications" className="section bg-white">
           <div className="shell">
             <Heading
               n="04"
-              title="Certifications & training"
-              desc="Professional credentials and technical training documented in the supplied certificates."
+              title="Certifications & Training"
+              desc="Professional certifications, specialized technical training and industry recognition. Explore the original credentials to learn more about my professional development."
             />
-            <div
-              className="mb-6 flex flex-wrap gap-2"
-              aria-label="Filter credentials"
-            >
-              {["All", "Certification", "Training"].map((f) => (
-                <button
-                  key={f}
-                  aria-pressed={filter === f}
-                  onClick={() => setFilter(f)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium ${filter === f ? "border-navy bg-navy text-white" : "border-slate-300 text-navy hover:border-teal"}`}
+
+            {/* Credential statistics */}
+            <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {[
+                {
+                  label: "Total Credentials",
+                  count: credentials.length,
+                },
+                {
+                  label: "Certifications",
+                  count: credentials.filter(
+                    (c) => c.category === "Certification",
+                  ).length,
+                },
+                {
+                  label: "Technical Training",
+                  count: credentials.filter((c) => c.category === "Training")
+                    .length,
+                },
+                {
+                  label: "Industry Awards",
+                  count: credentials.filter((c) => c.category === "Award")
+                    .length,
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center sm:p-5"
                 >
-                  {f === "All"
-                    ? "All credentials"
-                    : f === "Certification"
-                      ? "Certifications"
-                      : "Training"}
-                </button>
+                  <p className="text-3xl font-bold text-teal">
+                    {item.count.toString().padStart(2, "0")}
+                  </p>
+
+                  <p className="mt-2 text-xs font-medium text-muted sm:text-sm">
+                    {item.label}
+                  </p>
+                </div>
               ))}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+            {/* Credential filters */}
+            <div
+              className="mb-8 flex flex-wrap items-center gap-2"
+              aria-label="Filter credentials"
+            >
+              {(["All", "Certification", "Training", "Award"] as const).map(
+                (f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={filter === f}
+                    onClick={() => setFilter(f)}
+                    className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-all duration-300 ${
+                      filter === f
+                        ? "border-navy bg-navy text-white shadow-sm"
+                        : "border-slate-300 bg-white text-navy hover:border-teal hover:text-teal"
+                    }`}
+                  >
+                    {f === "All"
+                      ? "All credentials"
+                      : f === "Certification"
+                        ? "Certifications"
+                        : f === "Award"
+                          ? "Awards"
+                          : "Training"}
+                  </button>
+                ),
+              )}
+            </div>
+
+            {/* Certificate gallery */}
+            <div className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {credentials
                 .filter((c) => filter === "All" || c.category === filter)
                 .map((c) => (
-                  <article key={c.title} className="panel flex flex-col">
-                    <div className="flex justify-between gap-2">
-                      <span className="eyebrow">{c.category}</span>
-                      <span className="text-xs text-muted">{c.date}</span>
-                    </div>
-                    <h3 className="mt-4 text-lg font-bold text-navy">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-6 text-muted">
-                      {c.issuer}
-                    </p>
-                  </article>
+                  <CertificateCard key={c.pdf} credential={c} />
                 ))}
+            </div>
+
+            {/* Gallery footer */}
+            <div className="mt-8 text-center">
+              <p className="text-sm text-muted">
+                Showing{" "}
+                {
+                  credentials.filter(
+                    (c) => filter === "All" || c.category === filter,
+                  ).length
+                }{" "}
+                of {credentials.length} professional credentials.
+              </p>
             </div>
           </div>
         </section>
+
         <section id="achievements" className="section shell">
           <Heading n="05" title="Achievements & recognition" />
           <article className="grid overflow-hidden rounded-2xl bg-navy text-white md:grid-cols-[1fr_1fr]">
@@ -423,6 +447,7 @@ function App() {
             </article>
           </div>
         </section>
+
         <section id="contact" className="bg-navy py-16 text-white">
           <div className="shell flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
